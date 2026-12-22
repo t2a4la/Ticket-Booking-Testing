@@ -36,6 +36,5 @@ public class BookingManager {
                 request.getCustomerId(),
                 request.getEventId());
         return new BookingResult(transactionId);
-        ///hjdsgchjsdvcj
     }
 }
