@@ -20,14 +20,14 @@ class BookingManagerTest {
 
     @Test
     void shouldRejectInvalidTicketQuantity() {
-        BookingRequest request = new BookingRequest("C1", "E1", 6, 2500);
+        BookingRequest request = new BookingRequest("C1", "E1", 6, 2500, CustomerType.NEW, 0, false);
 
        assertFalse(request.isValid());
     }
 
     @Test
     void shouldRejectBookingWithSixTickets() {
-        BookingRequest request = new BookingRequest("C1", "E1", 6, 2500);
+        BookingRequest request = new BookingRequest("C1", "E1", 6, 2500, CustomerType.NEW, 0, false);
 
        IPaymentGateway paymentGateway = mock(IPaymentGateway.class);
 INotificationService notificationService = mock(INotificationService.class);
@@ -46,7 +46,7 @@ BookingManager manager = new BookingManager(
     @Test
     void shouldCompleteSuccessfulBooking() {
 
-        BookingRequest request = new BookingRequest("C1", "E1", 2, 2500);
+        BookingRequest request = new BookingRequest("C1", "E1", 2, 2500, CustomerType.NEW, 0, false);
 
         IPaymentGateway paymentGateway = mock(IPaymentGateway.class);
         INotificationService notificationService = mock(INotificationService.class);
@@ -71,7 +71,7 @@ BookingManager manager = new BookingManager(
 void shouldRejectBookingWhenEventIsSoldOut() {
 
     BookingRequest request =
-            new BookingRequest("C1", "E1", 2, 2500);
+            new BookingRequest("C1", "E1", 2, 2500, CustomerType.NEW, 0, false);
 
     IPaymentGateway paymentGateway = mock(IPaymentGateway.class);
     INotificationService notificationService = mock(INotificationService.class);
@@ -101,7 +101,7 @@ void shouldRejectBookingWhenEventIsSoldOut() {
 @Test
 void shouldRejectBookingWhenPaymentFails() {
 
-        BookingRequest request = new BookingRequest("C1", "E1", 2, 2500);
+        BookingRequest request = new BookingRequest("C1", "E1", 2, 2500, CustomerType.NEW, 0, false);
 
         IPaymentGateway paymentGateway = mock(IPaymentGateway.class);
         INotificationService notificationService = mock(INotificationService.class);
@@ -136,7 +136,7 @@ void shouldRejectInvalidBookingData(
         int quantity, int price) {
 
     BookingRequest request =
-            new BookingRequest("C1", "E1", quantity, price);
+            new BookingRequest("C1", "E1", quantity, price, CustomerType.NEW, 0, false);
 
     IPaymentGateway paymentGateway = mock(IPaymentGateway.class);
     INotificationService notificationService = mock(INotificationService.class);
@@ -178,7 +178,7 @@ void shouldRejectInvalidCustomerOrEventId(
                 eventId = null;
         }
 
-        BookingRequest request = new BookingRequest(customerId, eventId, 2, 2500);
+        BookingRequest request = new BookingRequest(customerId, eventId, 2, 2500, CustomerType.NEW, 0, false);
 
         IPaymentGateway paymentGateway = mock(IPaymentGateway.class);
         INotificationService notificationService = mock(INotificationService.class);
@@ -201,7 +201,7 @@ void shouldRejectInvalidCustomerOrEventId(
 @Test
 void shouldReturnTransactionIdAfterSuccessfulBooking() {
 
-        BookingRequest request = new BookingRequest("C1", "E1", 2, 2500);
+        BookingRequest request = new BookingRequest("C1", "E1", 2, 2500, CustomerType.NEW, 0, false);
 
         IPaymentGateway paymentGateway = mock(IPaymentGateway.class);
         INotificationService notificationService = mock(INotificationService.class);
