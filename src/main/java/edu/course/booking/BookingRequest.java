@@ -7,6 +7,7 @@ public class BookingRequest {
     private final String eventId;
     private final int ticketQuantity;
     private final int pricePerTicketInCents;
+   
 
     public BookingRequest(String customerId, String eventId,
             int ticketQuantity, int pricePerTicketInCents) {
