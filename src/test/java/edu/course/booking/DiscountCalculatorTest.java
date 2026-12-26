@@ -33,6 +33,22 @@ void shouldCalculateDiscountForPairwiseCases(
 
     assertEquals(expectedDiscount, actualDiscount);
 }
-
+@Test
+void shouldRejectNullCustomerType() {
+    assertThrows(IllegalArgumentException.class,
+            () -> calculator.calculateDiscount(null, 5, false));
+}
+@Test
+void shouldRejectNegativeOrderCount() {
+    assertThrows(IllegalArgumentException.class,
+            () -> calculator.calculateDiscount(
+                    CustomerType.REGULAR, -1, false));
+}
+@Test
+void shouldRejectInfeasibleCombination() {
+    assertThrows(IllegalArgumentException.class,
+            () -> calculator.calculateDiscount(
+                    CustomerType.NEW, 10, false));
+}
 
 }
