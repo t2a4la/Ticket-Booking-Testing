@@ -50,5 +50,12 @@ void shouldRejectInfeasibleCombination() {
             () -> calculator.calculateDiscount(
                     CustomerType.NEW, 10, false));
 }
+@Test
+void shouldCapDiscountAtFifteenPercent() {
 
+    int actualDiscount = calculator.calculateDiscount(
+            CustomerType.PREMIUM, 10, true);
+
+    assertEquals(15, actualDiscount);
+}
 }
