@@ -25,17 +25,7 @@ public class BookingManager {
         if (eventRepository.isSoldOut(request.getEventId())) {
             throw new IllegalStateException("Event is sold out");
         }
-       int subtotal = request.getSubtotal();
-
-      int discountPercentage = discountCalculator.calculateDiscount(
-        request.getCustomerType(),
-        request.getTotalOrdersInLastYear(),
-        request.isSubscribedToNewsletter()
-       );
-
-     int discountInCents = subtotal * discountPercentage / 100;
-
-     int finalAmountInCents = subtotal - discountInCents;
+        int finalAmountInCents = calculateFinalAmount(request);
 
     String transactionId =paymentGateway.processPayment(finalAmountInCents);
     
@@ -47,5 +37,19 @@ public class BookingManager {
                 request.getCustomerId(),
                 request.getEventId());
         return new BookingResult(transactionId);
+    }
+    private int calculateFinalAmount(BookingRequest request) {
+        int subtotal = request.getSubtotal();
+
+        int discountPercentage = discountCalculator.calculateDiscount(
+                request.getCustomerType(),
+                request.getTotalOrdersInLastYear(),
+                request.isSubscribedToNewsletter());
+
+        int discountInCents = subtotal * discountPercentage / 100;
+        return subtotal - discountInCents;
+       
+
+
     }
 }

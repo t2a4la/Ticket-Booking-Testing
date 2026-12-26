@@ -53,7 +53,7 @@ BookingManager manager = new BookingManager(
         IEventRepository eventRepository = mock(IEventRepository.class);
 
         when(eventRepository.isSoldOut("E1")).thenReturn(false);
-        when(paymentGateway.processPayment(5000)).thenReturn("TX123");
+        when(paymentGateway.processPayment(4750)).thenReturn("TX123");
 
         BookingManager manager = new BookingManager(
                 paymentGateway,
@@ -63,7 +63,7 @@ BookingManager manager = new BookingManager(
         manager.book(request);
 
         verify(eventRepository).isSoldOut("E1");
-        verify(paymentGateway).processPayment(5000);
+        verify(paymentGateway).processPayment(4750);
         verify(eventRepository).saveBooking(request);
         verify(notificationService).sendBookingConfirmation("C1", "E1");
     }
@@ -108,7 +108,7 @@ void shouldRejectBookingWhenPaymentFails() {
         IEventRepository eventRepository = mock(IEventRepository.class);
 
         when(eventRepository.isSoldOut("E1")).thenReturn(false);
-        when(paymentGateway.processPayment(5000)).thenReturn(null);
+        when(paymentGateway.processPayment(4750)).thenReturn(null);
 
         BookingManager manager = new BookingManager(
                         paymentGateway,
@@ -119,7 +119,7 @@ void shouldRejectBookingWhenPaymentFails() {
                         () -> manager.book(request));
 
         verify(eventRepository, times(1)).isSoldOut("E1");
-        verify(paymentGateway, times(1)).processPayment(5000);
+        verify(paymentGateway, times(1)).processPayment(4750);
 
         verify(eventRepository, never()).saveBooking(any());
         verifyNoInteractions(notificationService);
@@ -208,7 +208,7 @@ void shouldReturnTransactionIdAfterSuccessfulBooking() {
         IEventRepository eventRepository = mock(IEventRepository.class);
 
         when(eventRepository.isSoldOut("E1")).thenReturn(false);
-        when(paymentGateway.processPayment(5000)).thenReturn("TX123");
+        when(paymentGateway.processPayment(4750)).thenReturn("TX123");
 
         BookingManager manager = new BookingManager(
                         paymentGateway,
