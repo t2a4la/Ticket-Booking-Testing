@@ -220,4 +220,33 @@ void shouldReturnTransactionIdAfterSuccessfulBooking() {
         assertNotNull(result);
         assertEquals("TX123", result.getTransactionId());
 }
+
+@Test
+void shouldApplyDiscountBeforePayment() {
+
+        BookingRequest request = new BookingRequest(
+                        "C1", "E1", 2, 2500,
+                        CustomerType.NEW, 0, false);
+
+        IPaymentGateway paymentGateway = mock(IPaymentGateway.class);
+
+        INotificationService notificationService = mock(INotificationService.class);
+
+        IEventRepository eventRepository = mock(IEventRepository.class);
+
+        when(eventRepository.isSoldOut("E1"))
+                        .thenReturn(false);
+
+        when(paymentGateway.processPayment(4750))
+                        .thenReturn("TX123");
+
+        BookingManager manager = new BookingManager(
+                        paymentGateway,
+                        notificationService,
+                        eventRepository);
+
+        manager.book(request);
+
+        verify(paymentGateway).processPayment(4750);
+}
 }

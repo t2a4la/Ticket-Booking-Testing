@@ -1,10 +1,13 @@
 package edu.course.booking;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class DiscountCalculatorTest {
 
@@ -58,4 +61,5 @@ void shouldCapDiscountAtFifteenPercent() {
 
     assertEquals(15, actualDiscount);
 }
+
 }
