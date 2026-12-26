@@ -5,7 +5,8 @@ public class BookingManager {
     private final IPaymentGateway paymentGateway;
     private final INotificationService notificationService;
     private final IEventRepository eventRepository;
-
+    private final DiscountCalculator discountCalculator =
+        new DiscountCalculator();
     public BookingManager(
             IPaymentGateway paymentGateway,
             INotificationService notificationService,
@@ -24,10 +25,20 @@ public class BookingManager {
         if (eventRepository.isSoldOut(request.getEventId())) {
             throw new IllegalStateException("Event is sold out");
         }
-        int amount = request.getSubtotal();
+       int subtotal = request.getSubtotal();
 
-        String transactionId = paymentGateway.processPayment(amount);
+      int discountPercentage = discountCalculator.calculateDiscount(
+        request.getCustomerType(),
+        request.getTotalOrdersInLastYear(),
+        request.isSubscribedToNewsletter()
+       );
 
+     int discountInCents = subtotal * discountPercentage / 100;
+
+     int finalAmountInCents = subtotal - discountInCents;
+
+    String transactionId =paymentGateway.processPayment(finalAmountInCents);
+    
         if (transactionId == null || transactionId.isBlank()) {
             throw new IllegalStateException("Payment failed");
         }
